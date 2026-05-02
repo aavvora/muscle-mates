@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Muscle Mates - Free calorie counter, BMI, ideal weight, heart rate, hydration & recovery tools">
+  <title>Muscle Mates | Smart Gym Tools</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <i class="fas fa-dumbbell"></i>
+      <span>Muscle <span class="logo-highlight">Mates</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#tools">Tools</a>
+      <a href="#diet">Diet Plans</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container hero-content">
+    <h1>Transform Together.<br><span class="gradient-text">Track. Fuel. Dominate.</span></h1>
+    <p>Smart calorie counter, BMI & ideal weight, age‑based metrics, workout intensity, hydration, and recovery score, all in one aesthetic hub.</p>
+    <button class="btn-primary" id="scrollToToolsBtn">Start Free Tools →</button>
+  </div>
+</section>
+
+<!-- Tools Section -->
+<div class="container" id="tools">
+  <h2 class="section-title"><i class="fas fa-calculator"></i> Intelligent Gym Tools</h2>
+  <div class="feature-grid">
+    
+    <!-- 1. Calorie Counter -->
+    <div class="glass-card tool-card">
+      <div class="tool-header">
+        <i class="fas fa-fire"></i>
+        <h3>Calorie Counter</h3>
+      </div>
+      <input type="number" id="calFood" placeholder="Enter calories (kcal)">
+      <button id="addCalBtn" class="btn-primary btn-block">Add meal</button>
+      <div class="result-badge" id="calDisplay">Total calories: 0 kcal</div>
+      <button id="resetCalBtn" class="btn-outline btn-block">Reset Counter</button>
+    </div>
+
+    <!-- 2. BMI + Ideal Weight -->
+    <div class="glass-card tool-card">
+      <div class="tool-header">
+        <i class="fas fa-chart-simple"></i>
+        <h3>BMI & Ideal Weight</h3>
+      </div>
+      <input type="number" id="heightCm" placeholder="Height (cm)">
+      <input type="number" id="weightKg" placeholder="Weight (kg)">
+      <input type="number" id="ageYears" placeholder="Your age">
+      <button id="calcBmiBtn" class="btn-primary btn-block">Calculate</button>
+      <div class="result-badge" id="bmiResult">BMI: -- | Category: --</div>
+    </div>
+
+    <!-- 3. Heart Rate Zone -->
+    <div class="glass-card tool-card">
+      <div class="tool-header">
+        <i class="fas fa-heartbeat"></i>
+        <h3>Optimal Heart Rate</h3>
+      </div>
+      <input type="number" id="ageHeart" placeholder="Your age">
+      <button id="calcHeartBtn" class="btn-primary btn-block">Get Zone</button>
+      <div class="result-badge" id="heartResult">Fat burn: -- bpm | Cardio: -- bpm</div>
+    </div>
+
+    <!-- 4. Workout Intensity -->
+    <div class="glass-card tool-card">
+      <div class="tool-header">
+        <i class="fas fa-stopwatch"></i>
+        <h3>Workout Intensity</h3>
+      </div>
+      <select id="rpeSelect">
+        <option value="3">Light (easy walk)</option>
+        <option value="5" selected>Moderate (jog/weights)</option>
+        <option value="7">Vigorous (HIIT)</option>
+        <option value="9">Max effort (sprints)</option>
+      </select>
+      <input type="number" id="durationMins" placeholder="Duration (minutes)">
+      <button id="calcIntensityBtn" class="btn-primary btn-block">Estimate Burn</button>
+      <div class="result-badge" id="intensityResult">Calories burned: -- kcal</div>
+    </div>
+
+    <!-- 5. Hydration -->
+    <div class="glass-card tool-card">
+      <div class="tool-header">
+        <i class="fas fa-tint"></i>
+        <h3>Daily Hydration</h3>
+      </div>
+      <input type="number" id="waterWeight" placeholder="Your weight (kg)">
+      <button id="calcWaterBtn" class="btn-primary btn-block">Recommend</button>
+      <div class="result-badge" id="waterResult">Water goal: -- liters/day</div>
+    </div>
+
+    <!-- 6. Recovery Score -->
+    <div class="glass-card tool-card">
+      <div class="tool-header">
+        <i class="fas fa-bed"></i>
+        <h3>Recovery Score</h3>
+      </div>
+      <input type="number" id="sleepHours" placeholder="Sleep hours" step="0.5">
+      <input type="number" id="muscleSoreness" placeholder="Soreness (1-10)" min="1" max="10">
+      <button id="calcRecoveryBtn" class="btn-primary btn-block">Get Score</button>
+      <div class="result-badge" id="recoveryResult">Recovery index: --%</div>
+    </div>
+  </div>
+</div>
+
+<!-- Diet Plans Section -->
+<div class="container" id="diet">
+  <h2 class="section-title"><i class="fas fa-apple-alt"></i> Performance Diet Plans</h2>
+  <div class="diet-grid">
+    <div class="diet-card">
+      <i class="fas fa-leaf"></i>
+      <h3>Shred Mode</h3>
+      <p>High protein, low carb. Greek yogurt, grilled chicken, salmon + greens.</p>
+    </div>
+    <div class="diet-card">
+      <i class="fas fa-dumbbell"></i>
+      <h3>Bulk Builder</h3>
+      <p>Calorie surplus. Oats, brown rice, beef, sweet potato, nuts.</p>
+    </div>
+    <div class="diet-card">
+      <i class="fas fa-seedling"></i>
+      <h3>Plant Power</h3>
+      <p>Vegan gains: tofu, lentils, chickpea pasta, hemp seeds.</p>
+    </div>
+  </div>
+</div>
+
+<!-- About Us -->
+<div class="container" id="about">
+  <div class="about-card glass-card">
+    <i class="fas fa-users"></i>
+    <h2>About Muscle Mates</h2>
+    <p>This is Muscle Mates. Where fitness meets innovation. 
+    We’re a growing community helping you become stronger, healthier, and more disciplined.
+    Our mission is to make fitness simple, effective, and accessible for everyone. 
+    Built by elite coaches and fitness enthusiasts, we empower you to crush your goals without expensive personal trainers.
+    Track calories, stay consistent, and level up your fitness with more powerful features coming soon.
+    Launching soon on App Store and Play Store with many more advanced features.
+
+Stay tuned & grow with us.
+</p>
+    <div class="stats">
+      <!-- <span><i class="fas fa-check-circle"></i> 100k+ active users</span> -->
+      <span><i class="fas fa-chart-line"></i> Science-backed tools</span>
+      <span><i class="fas fa-heart"></i> 100% free</span>
+    </div>
+  </div>
+</div>
+
+<!-- AdSense friendly notice (you can place ads here) -->
+<div class="container" style="text-align: center; padding: 1rem;">
+  <div class="ad-spot" style="min-height: 90px; background: rgba(255,255,255,0.03); border-radius: 1rem; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #6c7a8e;">
+    <!-- Your AdSense code can go here -->
+    <span></span>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Muscle Mates </p>
+</footer>
+
+<!-- JavaScript Modules -->
+<script src="js/utils.js"></script>
+<script src="js/calorie.js"></script>
+<script src="js/bmi.js"></script>
+<script src="js/heartrate.js"></script>
+<script src="js/intensity.js"></script>
+<script src="js/hydration.js"></script>
+<script src="js/recovery.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
